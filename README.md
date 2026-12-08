@@ -1,2 +1,0 @@
-# osiedlepiastowskie
-Cieszyn - Osiedle Piastowskie
