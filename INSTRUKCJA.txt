@@ -1,0 +1,20 @@
+OSIEDLE PIASTOWSKIE — KOMPLETNA STRONA
+======================================
+
+Zawartość:
+- index.html — cała strona, style CSS i skrypty JavaScript w jednym pliku
+- assets/images/ — 19 fotografii oraz pełna mapa osiedla
+- assets/thumbs/ — miniatury galerii i mapy
+- assets/favicon.svg — ikona strony
+
+INSTALACJA W GITHUB PAGES
+1. Rozpakuj archiwum.
+2. W repozytorium osiedlepiastowskie usuń stare pliki strony oraz stary folder assets.
+3. Nie usuwaj repozytorium ani ustawień GitHub Pages.
+4. Prześlij zawartość tego folderu do głównego katalogu repozytorium.
+5. Zatwierdź zmiany w głównej gałęzi.
+6. Sprawdź stronę: https://marcin-301.github.io/osiedlepiastowskie/
+
+Nie są wymagane style.css ani script.js. Wszystkie style i skrypty są w index.html.
+Wszystkie zdjęcia i miniatury są dołączone lokalnie.
+Galeria zawiera 19 fotografii. Mapa jest osobną sekcją, razem 20 przesłanych materiałów.
