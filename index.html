@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d26">
+<meta name="description" content="Osiedle Piastowskie w Cieszynie. Historia miejsca, mieszkańców, architektury i codziennych widoków.">
+<meta name="author" content="Osiedle Piastowskie – Cieszyn">
+<title>Osiedle Piastowskie | Cieszyn – nasze miejsce</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Osiedle Piastowskie | Cieszyn – nasze miejsce">
+<meta property="og:description" content="Poznaj osiedle Piastowskie. Historia, zmiany, okolica, mapa i galeria fotografii.">
+<meta property="og:url" content="https://marcin-301.github.io/osiedlepiastowskie/">
+<meta property="og:image" content="https://marcin-301.github.io/osiedlepiastowskie/assets/images/19-panorama-piastowskiego.webp">
+<meta property="og:image:alt" content="Panorama osiedla Piastowskiego w Cieszynie">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+ --bg:#101d26;--bg2:#14232d;--panel:#192a35;--panel2:#1d303b;
+ --text:#f4f0e8;--muted:#b7c1c5;--gold:#ffc66e;--gold2:#f2a94b;
+ --line:rgba(255,198,110,.25);--glow:rgba(255,187,86,.48);--shadow:0 18px 55px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+ radial-gradient(ellipse at 15% 10%,rgba(46,83,98,.19),transparent 42%),
+ radial-gradient(ellipse at 90% 45%,rgba(209,143,69,.07),transparent 38%)}
+a{color:inherit}
+img{max-width:100%}
+.skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:12px;top:12px;background:#fff;color:#111;padding:10px;z-index:999}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(16,29,38,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-wrap{max-width:1500px;margin:auto;padding:12px 3%;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:250px}
+.brand-mark{width:53px;height:53px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:700 29px Georgia,serif;text-shadow:0 0 12px var(--glow);box-shadow:0 0 16px rgba(255,198,110,.1),inset 0 0 15px rgba(255,198,110,.08)}
+.brand-name{font-weight:800;letter-spacing:3px;font-size:14px}
+.brand-sub{color:#d8b98a;font-size:9px;letter-spacing:3px;margin-top:3px}
+nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);flex-wrap:wrap;justify-content:flex-end}
+nav a{text-decoration:none;color:#d4dadd;font-size:13px;transition:.25s}
+nav a:hover,nav a.active{color:var(--gold);text-shadow:0 0 15px var(--glow)}
+.hero{min-height:690px;display:grid;align-items:end;position:relative;overflow:hidden;background:
+ linear-gradient(90deg,rgba(8,17,23,.82),rgba(8,17,23,.18) 68%),
+ linear-gradient(0deg,rgba(8,17,23,.78),transparent 62%),
+ url("assets/images/19-panorama-piastowskiego.webp") center 48%/cover no-repeat}
+.hero-inner{width:min(1500px,100%);margin:0 auto;padding:110px 6% 85px;position:relative}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:4px;text-transform:uppercase;text-shadow:0 0 16px var(--glow)}
+.hero h1{font:500 clamp(52px,7vw,100px)/.98 Georgia,serif;letter-spacing:-2px;max-width:850px;margin:22px 0 24px;text-shadow:0 3px 28px rgba(0,0,0,.62)}
+.hero h1 em{color:var(--gold);font-weight:500;text-shadow:0 0 9px rgba(255,194,98,.7),0 0 26px rgba(255,177,70,.46)}
+.hero p{font:19px/1.8 Georgia,serif;color:#f0e9dd;max-width:650px;margin:0 0 30px}
+.gold-btn{display:inline-flex;align-items:center;gap:12px;padding:13px 22px;border:1px solid var(--gold);background:rgba(17,29,37,.62);color:var(--gold);text-decoration:none;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:.25s;box-shadow:0 0 18px rgba(255,190,97,.1)}
+.gold-btn:hover{background:var(--gold);color:#18242b;box-shadow:0 0 28px var(--glow);transform:translateY(-2px)}
+.hero-meta{position:absolute;right:6%;bottom:34px;color:#d7c6a9;font-size:10px;letter-spacing:2px;text-align:right}
+.section{max-width:1420px;margin:auto;padding:96px 6%}
+.section-kicker{font-size:10px;font-weight:800;letter-spacing:4px;color:var(--gold);text-shadow:0 0 13px var(--glow);text-transform:uppercase;margin-bottom:14px}
+h2{font:500 clamp(34px,4.2vw,58px)/1.12 Georgia,serif;margin:0 0 25px;letter-spacing:-.7px}
+h2 em{font-weight:500;color:var(--gold);text-shadow:0 0 9px rgba(255,194,98,.58),0 0 20px rgba(255,177,70,.24)}
+.lead{font:18px/1.9 Georgia,serif;color:#d0d5d4;max-width:920px}
+.body-copy{max-width:980px;color:var(--muted);font-size:15px;line-height:2}
+.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:55px;align-items:start}
+.intro-note{border-left:2px solid var(--gold);padding:4px 0 4px 25px;color:#d4c8b7;font:20px/1.7 Georgia,serif}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+.stat{padding:25px;background:linear-gradient(145deg,var(--panel),rgba(25,42,53,.54));border:1px solid rgba(255,198,110,.18)}
+.stat strong{display:block;color:var(--gold);font:500 30px Georgia,serif;text-shadow:0 0 13px rgba(255,185,83,.4)}
+.stat span{font-size:12px;color:var(--muted)}
+.alt{background:linear-gradient(135deg,#14232d,#101b23);border-top:1px solid rgba(255,255,255,.035);border-bottom:1px solid rgba(255,255,255,.05)}
+.timeline{max-width:1000px;margin:42px 0 0 8px;padding-left:34px;border-left:1px solid rgba(255,198,110,.45)}
+.timeline-item{position:relative;padding:0 0 38px 12px}
+.timeline-item:before{content:"";position:absolute;left:-42px;top:8px;width:13px;height:13px;border:2px solid var(--gold);border-radius:50%;background:var(--bg);box-shadow:0 0 14px var(--glow)}
+.timeline-date{color:var(--gold);letter-spacing:2px;font-size:10px;font-weight:800;text-shadow:0 0 12px var(--glow)}
+.timeline h3{font:500 26px Georgia,serif;margin:6px 0 9px}
+.timeline p{max-width:850px;color:var(--muted);font-size:14px;line-height:1.9;margin:0}
+.changes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+.change-card{background:var(--panel);border:1px solid var(--line);padding:24px}
+.change-card .num{font:500 32px Georgia,serif;color:var(--gold);text-shadow:0 0 13px var(--glow)}
+.change-card h3{font:500 22px Georgia,serif;margin:10px 0}
+.change-card p{color:var(--muted);font-size:13px;line-height:1.8}
+.neighborhood{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.neighborhood-copy p{color:var(--muted);font-size:15px;line-height:2}
+.map-card{background:var(--panel);padding:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.map-card button{display:block;width:100%;border:0;background:transparent;padding:0;cursor:zoom-in}
+.map-card img{display:block;width:100%;max-height:680px;object-fit:contain;background:#0b1520}
+.map-caption{font-size:11px;color:#c7b28f;text-align:center;padding:12px 4px 2px;letter-spacing:1px}
+.google-map-card{margin-top:32px;background:var(--panel);border:1px solid var(--line);padding:14px;box-shadow:var(--shadow)}
+.google-map-frame{position:relative;width:100%;height:460px;overflow:hidden;background:#0b1520;border:1px solid rgba(255,198,110,.18)}
+.google-map-frame iframe{display:block;width:100%;height:100%;border:0;filter:saturate(.88) contrast(1.02)}
+.google-map-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:16px 3px 2px}
+.google-map-note{font-size:12px;color:var(--muted)}
+.google-map-link{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px;text-decoration:none;border:1px solid var(--gold);padding:10px 15px;transition:.25s}
+.google-map-link:hover{background:var(--gold);color:#18242b;box-shadow:0 0 22px var(--glow)}
+@media(max-width:600px){.google-map-frame{height:360px}.google-map-actions{align-items:flex-start}}
+.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:25px;flex-wrap:wrap}
+.gallery-head p{max-width:500px;color:var(--muted);font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:30px 0}
+.filter{border:1px solid rgba(255,198,110,.35);background:transparent;color:#cfcbc1;padding:9px 15px;font-size:11px;letter-spacing:1px;cursor:pointer;transition:.2s}
+.filter:hover,.filter.active{background:var(--gold);color:#1a252b;border-color:var(--gold);box-shadow:0 0 18px rgba(255,190,97,.25)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.photo-card{background:var(--panel);border:1px solid rgba(255,198,110,.16);overflow:hidden;transition:.28s}
+.photo-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.24),0 0 18px rgba(255,190,97,.08)}
+.photo-card[hidden]{display:none}
+.photo-open{width:100%;display:block;padding:0;border:0;background:none;cursor:zoom-in;text-align:left;color:inherit}
+.photo-open img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.photo-card:hover .photo-open img{transform:scale(1.035)}
+.photo-info{padding:16px 17px 19px}
+.photo-tag{color:var(--gold);font-size:9px;letter-spacing:2px;text-transform:uppercase;text-shadow:0 0 9px rgba(255,188,82,.42)}
+.photo-title{font:500 21px/1.25 Georgia,serif;margin:7px 0 6px}
+.photo-desc{font-size:12px;color:var(--muted);line-height:1.7}
+.count-note{color:#b4a58c;font-size:11px;letter-spacing:1px;margin-top:20px}
+.footer{border-top:1px solid var(--line);background:#0d171e;padding:35px 6%;text-align:center;color:#8f9b9e;font-size:12px}
+.footer strong{font:500 20px Georgia,serif;color:var(--gold);text-shadow:0 0 12px var(--glow)}
+.footer a{color:#d9bd8f;text-decoration:none}
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(3,7,10,.94);display:none;align-items:center;justify-content:center;padding:30px}
+.lightbox.open{display:flex}
+.lightbox-content{max-width:min(1200px,94vw);max-height:90vh;text-align:center}
+.lightbox img{max-width:100%;max-height:78vh;object-fit:contain;box-shadow:0 14px 60px rgba(0,0,0,.6)}
+.lightbox-caption{color:#f0d7ae;margin-top:12px;font:18px Georgia,serif}
+.lightbox-close,.lightbox-prev,.lightbox-next{position:absolute;border:1px solid rgba(255,198,110,.55);background:#14232d;color:var(--gold);width:44px;height:44px;cursor:pointer;font-size:24px}
+.lightbox-close{top:20px;right:20px}
+.lightbox-prev{left:20px;top:50%}
+.lightbox-next{right:20px;top:50%}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@keyframes goldPulse{0%,100%{text-shadow:0 0 8px rgba(255,190,90,.5),0 0 18px rgba(255,190,90,.25)}50%{text-shadow:0 0 13px rgba(255,190,90,.85),0 0 32px rgba(255,190,90,.4)}}
+.hero h1 em{animation:goldPulse 3.2s ease-in-out infinite}
+@media(max-width:900px){.intro-grid,.neighborhood{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.changes-grid{grid-template-columns:1fr 1fr}.nav-wrap{flex-direction:column}.brand{justify-content:center}}
+@media(max-width:600px){.hero{min-height:590px}.hero-inner{padding:85px 7% 75px}.hero-meta{display:none}.brand{min-width:0}.brand-name{font-size:12px}nav{gap:12px;justify-content:center}nav a{font-size:11px}.section{padding:68px 7%}.stats,.changes-grid,.gallery{grid-template-columns:1fr}.intro-note{font-size:18px}.gallery-head{display:block}.lightbox{padding:12px}.lightbox-prev{left:8px}.lightbox-next{right:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+
+<header class="site-header">
+ <div class="nav-wrap">
+  <a class="brand" href="#start" aria-label="Osiedle Piastowskie – strona główna">
+   <span class="brand-mark">P</span>
+   <span><span class="brand-name">OSIEDLE PIASTOWSKIE</span><br><span class="brand-sub">CIESZYN · NASZE MIEJSCE</span></span>
+  </a>
+  <nav aria-label="Menu główne">
+   <a href="#osiedle">O osiedlu</a>
+   <a href="#historia">Historia</a>
+   <a href="#zmiany">Zmiany</a>
+   <a href="#okolica">Nasza okolica</a>
+   <a href="#mapa">Mapa</a>
+   <a href="#galeria">Galeria</a>
+  </nav>
+ </div>
+</header>
+
+<main id="tresc">
+<section class="hero" id="start">
+ <div class="hero-inner">
+  <div class="eyebrow">CIESZYN · OSIEDLE PIASTOWSKIE</div>
+  <h1>Miejsce, które<br><em>nazywamy domem.</em></h1>
+  <p>Między codziennymi drogami, zielenią i światłami okien kryje się coś więcej niż adres. To nasza mała część Cieszyna.</p>
+  <a class="gold-btn" href="#osiedle">Poznaj nasze osiedle <span aria-hidden="true">↓</span></a>
+ </div>
+ <div class="hero-meta">Z MIŁOŚCI DO MIEJSCA · CIESZYN</div>
+</section>
+
+<section class="section reveal" id="osiedle">
+ <div class="section-kicker">01 / POZNAJMY SIĘ</div>
+ <div class="intro-grid">
+  <div>
+   <h2>Osiedle to nie tylko<br><em>budynki i ulice.</em></h2>
+   <p class="lead">To przestrzeń codziennych spotkań, znajomych widoków i małych chwil, które z czasem stają się wspomnieniami.</p>
+   <p class="body-copy">Osiedle Piastowskie jest częścią Cieszyna. Tworzą je budynki mieszkalne, drogi, miejsca odpoczynku i otaczająca je zieleń. Każda pora roku pokazuje je z innej strony, a znajome zakątki mają swój niepowtarzalny rytm.</p>
+   <p class="body-copy">Ta strona powstała po to, by zatrzymać te widoki na dłużej i opowiedzieć o miejscu, które dla wielu osób jest czymś znacznie ważniejszym niż punktem na mapie.</p>
+  </div>
+  <aside class="intro-note">„Miejsce staje się ważne dzięki ludziom, codziennym drogom i wspomnieniom, które z nim wiążemy.”</aside>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>Lata 70. – 90.</strong><span>Dekady rozwoju zasobów mieszkaniowych</span></div>
+  <div class="stat"><strong>25.10.1993</strong><span>Zebranie założycielskie Spółdzielni</span></div>
+  <div class="stat"><strong>Cieszyn</strong><span>Nasze miejsce na mapie miasta</span></div>
+ </div>
+</section>
+
+<section class="section alt reveal" id="historia">
+ <div class="section-kicker">02 / KAWAŁEK NASZEJ HISTORII</div>
+ <h2>Historia zapisana<br><em>w murach.</em></h2>
+ <p class="lead">Osiedle rosło razem z miastem i ludźmi, którzy związali z nim swoje życie.</p>
+ <div class="timeline">
+  <article class="timeline-item">
+   <div class="timeline-date">LATA 70.</div>
+   <h3>Początki zabudowy</h3>
+   <p>Rozwój zasobów mieszkaniowych związanych z pracownikami KWK „Morcinek”. W kolejnych latach powstawały budynki, które na trwałe wpisały się w krajobraz tej części Cieszyna.</p>
+  </article>
+  <article class="timeline-item">
+   <div class="timeline-date">LATA 80. I 90.</div>
+   <h3>Osiedle nabiera kształtu</h3>
+   <p>Powstają kolejne budynki mieszkalne. Z czasem tworzą rozpoznawalną przestrzeń osiedlową, z ulicami, zielenią i miejscami codziennych spotkań.</p>
+  </article>
+  <article class="timeline-item">
+   <div class="timeline-date">25 PAŹDZIERNIKA 1993</div>
+   <h3>Powstaje Spółdzielnia</h3>
+   <p>W lokalu Górniczej Administracji Mieszkań przy ulicy Węglnej 2 odbyło się zebranie założycielskie. Podczas spotkania uchwalono pierwszy statut Spółdzielni oraz powołano pierwszą Radę Nadzorczą i Zarząd.</p>
+  </article>
+  <article class="timeline-item">
+   <div class="timeline-date">KOLEJNE LATA</div>
+   <h3>Opieka nad wspólną przestrzenią</h3>
+   <p>Nowo powstała Spółdzielnia skupiła się na zarządzaniu przejętymi zasobami mieszkaniowymi. Osiedle zmieniało się i dojrzewało wraz z potrzebami mieszkańców.</p>
+  </article>
+ </div>
+ <p class="body-copy">Wśród nieruchomości wymienionych w historii Spółdzielni znajdują się budynki przy ulicach Polnej 1 i 2, Węglowej 1–2, Kamiennej 2, Skrajnej oraz przy ulicy Sarkandra 14.</p>
+</section>
+
+<section class="section reveal" id="zmiany">
+ <div class="section-kicker">03 / OSIEDLE, KTÓRE SIĘ ZMIENIA</div>
+ <div class="intro-grid">
+  <div><h2>Wspólna przestrzeń.<br><em>Wspólna codzienność.</em></h2></div>
+  <div class="intro-note">Dbanie o osiedle to nie tylko wygląd budynków. To także komfort, bezpieczeństwo i miejsca, w których dobrze się przebywa.</div>
+ </div>
+ <div class="changes-grid">
+  <article class="change-card"><div class="num">01</div><h3>Budynki i komfort</h3><p>Docieplenia budynków oraz wymiana balustrad balkonowych w wieżowcach to część działań, które zmieniały wygląd i standard osiedlowej zabudowy.</p></article>
+  <article class="change-card"><div class="num">02</div><h3>Przestrzeń i zieleń</h3><p>Tereny zielone, drzewa i otoczenie budynków tworzą przestrzeń odpoczynku i kontaktu z przyrodą.</p></article>
+  <article class="change-card"><div class="num">03</div><h3>Miejsca do życia</h3><p>Parking, place zabaw, drogi i chodniki są częścią codziennego krajobrazu osiedla. To właśnie z takich elementów składa się dobrze znana okolica.</p></article>
+ </div>
+</section>
+
+<section class="section alt reveal" id="okolica">
+ <div class="section-kicker">04 / CIESZYN I OKOLICA</div>
+ <div class="neighborhood">
+  <div class="neighborhood-copy">
+   <h2>Blisko miasta.<br><em>Blisko gór.</em></h2>
+   <p>Jednym z wyjątkowych elementów krajobrazu Piastowskiego jest szeroka panorama okolicy. Przy dobrej widoczności na horyzoncie można dostrzec pasma górskie po polskiej i czeskiej stronie.</p>
+   <p>Poranne mgły, zimowe krajobrazy, światła po zmroku i barwy zachodzącego słońca sprawiają, że dobrze znane miejsce za każdym razem wygląda trochę inaczej.</p>
+  </div>
+  <div class="map-card">
+   <button type="button" class="open-image" data-full="assets/images/mapa-osiedla.png" data-title="Mapa osiedla Piastowskiego">
+    <img src="assets/thumbs/mapa-osiedla.webp" alt="Graficzna mapa osiedla Piastowskiego" loading="lazy">
+   </button>
+   <div class="map-caption">MAPA OSIEDLA PIASTOWSKIEGO · CIESZYN</div>
+  </div>
+ </div>
+</section>
+
+<section class="section reveal" id="mapa">
+ <div class="section-kicker">05 / ZNAJDŹ NAS NA MAPIE</div>
+ <h2>Osiedle Piastowskie <em>na mapie Cieszyna.</em></h2>
+ <p class="body-copy">Zobacz położenie osiedla Piastowskiego w Cieszynie na mapie Google. Możesz przybliżać widok, przesuwać mapę i otworzyć ją bezpośrednio w Google Maps, aby wyznaczyć trasę dojazdu.</p>
+ <div class="google-map-card">
+  <div class="google-map-frame">
+   <iframe
+    title="Mapa Google – Osiedle Piastowskie w Cieszynie"
+    src="https://www.google.com/maps?q=Osiedle%20Piastowskie%2C%20Cieszyn%2C%20Poland&z=15&output=embed"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen>
+   </iframe>
+  </div>
+  <div class="google-map-actions">
+   <span class="google-map-note">OSIEDLE PIASTOWSKIE · CIESZYN · MAPA GOOGLE</span>
+   <a class="google-map-link" href="https://www.google.com/maps/search/?api=1&query=Osiedle+Piastowskie%2C+Cieszyn%2C+Poland" target="_blank" rel="noopener noreferrer">OTWÓRZ W GOOGLE MAPS ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="section reveal" id="galeria">
+ <div class="section-kicker">05 / GALERIA FOTOGRAFII</div>
+ <div class="gallery-head">
+  <div><h2>Osiedle w wielu<br><em>odsłonach.</em></h2></div>
+  <p>Panoramy, poranki, zachody słońca, nocne światła i zimowe kadry. Zobacz, jak zmienia się znajoma przestrzeń.</p>
+ </div>
+ <div class="filters" role="group" aria-label="Filtruj zdjęcia">
+  <button class="filter active" data-filter="all">Wszystkie</button>
+  <button class="filter" data-filter="panoramy">Panoramy</button>
+  <button class="filter" data-filter="poranki">Poranki</button>
+  <button class="filter" data-filter="zachody">Zachody</button>
+  <button class="filter" data-filter="noc">Wieczór i noc</button>
+  <button class="filter" data-filter="zima">Zima</button>
+  <button class="filter" data-filter="okolica">Okolica</button>
+ </div>
+ <div class="gallery" id="gallery"></div>
+ <div class="count-note" id="countNote">19 FOTOGRAFII · WYBIERZ ZDJĘCIE, ABY OTWORZYĆ PEŁNY ROZMIAR</div>
+</section>
+</main>
+
+<footer class="footer">
+ <strong>Osiedle Piastowskie</strong>
+ <p>Cieszyn · Nasze miejsce</p>
+ <p>Strona poświęcona historii, przestrzeni i codzienności osiedla.</p>
+ <p style="margin-top:14px">© <span id="year"></span> · Projekt społeczno-fotograficzny</p>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd fotografii">
+ <button class="lightbox-close" id="closeLightbox" aria-label="Zamknij">×</button>
+ <button class="lightbox-prev" id="prevImage" aria-label="Poprzednie zdjęcie">‹</button>
+ <div class="lightbox-content">
+  <img id="lightboxImage" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+ </div>
+ <button class="lightbox-next" id="nextImage" aria-label="Następne zdjęcie">›</button>
+</div>
+
+<script>
+const photos = [{"slug": "01-panorama-dzien", "title": "Panorama osiedla z lotu ptaka", "category": "panoramy", "description": "Szeroki dzienny widok na zabudowę osiedla i zielone otoczenie.", "full": "assets/images/01-panorama-dzien.webp", "thumb": "assets/thumbs/01-panorama-dzien.webp"}, {"slug": "02-zachod-kolorowy", "title": "Kolory wieczornego nieba", "category": "zachody", "description": "Kolorowe niebo nad osiedlową zabudową.", "full": "assets/images/02-zachod-kolorowy.webp", "thumb": "assets/thumbs/02-zachod-kolorowy.webp"}, {"slug": "03-wschod-osiedle", "title": "Poranny widok na osiedle", "category": "poranki", "description": "Osiedle widziane o poranku.", "full": "assets/images/03-wschod-osiedle.webp", "thumb": "assets/thumbs/03-wschod-osiedle.webp"}, {"slug": "04-wieczorne-swiatla", "title": "Wieczorne światła Cieszyna", "category": "noc", "description": "Rozświetlone budynki i miasto o zmierzchu.", "full": "assets/images/04-wieczorne-swiatla.webp", "thumb": "assets/thumbs/04-wieczorne-swiatla.webp"}, {"slug": "05-czeskie-gory", "title": "Piastowskie na tle czeskich gór", "category": "okolica", "description": "Widok osiedla z pasmem czeskich gór w tle.", "full": "assets/images/05-czeskie-gory.webp", "thumb": "assets/thumbs/05-czeskie-gory.webp"}, {"slug": "06-skrajna-czechy", "title": "Skrajna i czeskie góry", "category": "okolica", "description": "Panorama w kierunku czeskiej strony.", "full": "assets/images/06-skrajna-czechy.webp", "thumb": "assets/thumbs/06-skrajna-czechy.webp"}, {"slug": "07-zimowe-piastowskie", "title": "Zimowe Piastowskie", "category": "zima", "description": "Osiedle przykryte zimową aurą.", "full": "assets/images/07-zimowe-piastowskie.webp", "thumb": "assets/thumbs/07-zimowe-piastowskie.webp"}, {"slug": "08-zachod-piastowskie", "title": "Zachód słońca nad Piastowskim", "category": "zachody", "description": "Ciepłe barwy zachodzącego słońca nad osiedlem.", "full": "assets/images/08-zachod-piastowskie.webp", "thumb": "assets/thumbs/08-zachod-piastowskie.webp"}, {"slug": "09-piastowskie-noc", "title": "Piastowskie po zmroku", "category": "noc", "description": "Nocny widok na rozświetlone budynki.", "full": "assets/images/09-piastowskie-noc.webp", "thumb": "assets/thumbs/09-piastowskie-noc.webp"}, {"slug": "10-ondrejnik", "title": "Widok w kierunku góry Ondřejník", "category": "okolica", "description": "Panorama Cieszyna i okolic z widokiem na czeskie góry.", "full": "assets/images/10-ondrejnik.webp", "thumb": "assets/thumbs/10-ondrejnik.webp"}, {"slug": "11-wschod-panorama", "title": "Poranek nad Cieszynem", "category": "poranki", "description": "Poranne światło nad miastem i osiedlem.", "full": "assets/images/11-wschod-panorama.webp", "thumb": "assets/thumbs/11-wschod-panorama.webp"}, {"slug": "12-swit-nad-osiedlem", "title": "Świt nad osiedlem", "category": "poranki", "description": "Wschodzące słońce nad osiedlową panoramą.", "full": "assets/images/12-swit-nad-osiedlem.webp", "thumb": "assets/thumbs/12-swit-nad-osiedlem.webp"}, {"slug": "13-halda-szarlota", "title": "Piastowskie na tle Hałdy Szarlota", "category": "okolica", "description": "Daleki widok w kierunku Hałdy Szarlota w Rydułtowach.", "full": "assets/images/13-halda-szarlota.webp", "thumb": "assets/thumbs/13-halda-szarlota.webp"}, {"slug": "14-halda-rybnik", "title": "Panorama w kierunku Rybnika", "category": "okolica", "description": "Osiedle i odległy krajobraz w kierunku Rybnika.", "full": "assets/images/14-halda-rybnik.webp", "thumb": "assets/thumbs/14-halda-rybnik.webp"}, {"slug": "15-piastowskie-noca", "title": "Osiedle nocą", "category": "noc", "description": "Nocna panorama osiedla i rozświetlonych okien.", "full": "assets/images/15-piastowskie-noca.webp", "thumb": "assets/thumbs/15-piastowskie-noca.webp"}, {"slug": "16-zabudowa-dzien", "title": "Zabudowa osiedla z bliska", "category": "panoramy", "description": "Dzienny widok budynków mieszkalnych i osiedlowego otoczenia.", "full": "assets/images/16-zabudowa-dzien.webp", "thumb": "assets/thumbs/16-zabudowa-dzien.webp"}, {"slug": "17-zachod-bloki", "title": "Zachodzące słońce nad blokami", "category": "zachody", "description": "Złote światło nad zabudową mieszkaniową.", "full": "assets/images/17-zachod-bloki.webp", "thumb": "assets/thumbs/17-zachod-bloki.webp"}, {"slug": "18-zlote-swiatlo", "title": "Złote światło nad osiedlem", "category": "zachody", "description": "Ciepłe promienie słońca nad osiedlową przestrzenią.", "full": "assets/images/18-zlote-swiatlo.webp", "thumb": "assets/thumbs/18-zlote-swiatlo.webp"}, {"slug": "19-panorama-piastowskiego", "title": "Panorama Piastowskiego", "category": "panoramy", "description": "Szeroki widok osiedla i okolicy.", "full": "assets/images/19-panorama-piastowskiego.webp", "thumb": "assets/thumbs/19-panorama-piastowskiego.webp"}];
+const gallery = document.getElementById('gallery');
+const countNote = document.getElementById('countNote');
+let visiblePhotos = photos.slice();
+let currentIndex = 0;
+
+const categoryNames = {
+ panoramy:'Panorama',
+ poranki:'Poranek',
+ zachody:'Zachód słońca',
+ noc:'Wieczór i noc',
+ zima:'Zima',
+ okolica:'Cieszyn i okolica'
+};
+
+function renderGallery(items){
+ gallery.innerHTML = '';
+ items.forEach((photo,index)=>{
+  const card = document.createElement('article');
+  card.className = 'photo-card reveal visible';
+  card.dataset.category = photo.category;
+  const button = document.createElement('button');
+  button.className = 'photo-open';
+  button.type = 'button';
+  button.setAttribute('aria-label','Otwórz zdjęcie: '+photo.title);
+  const img = document.createElement('img');
+  img.src = photo.thumb;
+  img.alt = photo.title;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  const info = document.createElement('div');
+  info.className = 'photo-info';
+  const tag = document.createElement('div');
+  tag.className = 'photo-tag';
+  tag.textContent = categoryNames[photo.category] || 'Fotografia osiedla';
+  const title = document.createElement('h3');
+  title.className = 'photo-title';
+  title.textContent = photo.title;
+  const desc = document.createElement('p');
+  desc.className = 'photo-desc';
+  desc.textContent = photo.description;
+  button.appendChild(img);
+  info.append(tag,title,desc);
+  card.append(button,info);
+  button.addEventListener('click',()=>openLightbox(index));
+  gallery.appendChild(card);
+ });
+ countNote.textContent = items.length+' FOTOGRAFII · WYBIERZ ZDJĘCIE, ABY OTWORZYĆ PEŁNY ROZMIAR';
+}
+
+document.querySelectorAll('.filter').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  const filter = button.dataset.filter;
+  visiblePhotos = filter === 'all' ? photos.slice() : photos.filter(p=>p.category===filter);
+  renderGallery(visiblePhotos);
+ });
+});
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxCaption = document.getElementById('lightboxCaption');
+
+function openLightbox(index){
+ currentIndex=index;
+ const photo=visiblePhotos[currentIndex];
+ lightboxImage.src=photo.full;
+ lightboxImage.alt=photo.title;
+ lightboxCaption.textContent=photo.title+' — '+photo.description;
+ lightbox.classList.add('open');
+ document.body.style.overflow='hidden';
+ document.getElementById('closeLightbox').focus();
+}
+function closeLightbox(){
+ lightbox.classList.remove('open');
+ document.body.style.overflow='';
+ lightboxImage.src='';
+}
+function moveLightbox(direction){
+ currentIndex=(currentIndex+direction+visiblePhotos.length)%visiblePhotos.length;
+ openLightbox(currentIndex);
+}
+document.getElementById('closeLightbox').addEventListener('click',closeLightbox);
+document.getElementById('prevImage').addEventListener('click',()=>moveLightbox(-1));
+document.getElementById('nextImage').addEventListener('click',()=>moveLightbox(1));
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
+
+document.addEventListener('keydown',e=>{
+ if(!lightbox.classList.contains('open'))return;
+ if(e.key==='Escape')closeLightbox();
+ if(e.key==='ArrowLeft')moveLightbox(-1);
+ if(e.key==='ArrowRight')moveLightbox(1);
+});
+
+document.querySelectorAll('.open-image').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const img=btn.querySelector('img');
+  lightboxImage.src=btn.dataset.full;
+  lightboxImage.alt=btn.dataset.title;
+  lightboxCaption.textContent=btn.dataset.title;
+  lightbox.classList.add('open');
+  document.body.style.overflow='hidden';
+  document.getElementById('closeLightbox').focus();
+ });
+});
+
+const observer = ('IntersectionObserver' in window) ? new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.1}) : null;
+if(observer)document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+
+document.getElementById('year').textContent=new Date().getFullYear();
+renderGallery(photos);
+</script>
+</body>
+</html>
