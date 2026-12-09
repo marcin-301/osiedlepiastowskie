@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14212a">
+  <meta name="author" content="Marcin Bagieński">
+  <title>Osiedle Piastowskie | Cieszyn. Nasze miejsce.</title>
+  <meta name="description" content="Prywatna, niezależna opowieść o Osiedlu Piastowskim w Cieszynie. Historia, codzienność, okolica i fotografie miejsca, które nazywamy domem.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Podgląd podczas udostępniania na Facebooku i Messengerze -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="Osiedle Piastowskie | Cieszyn. Nasze miejsce.">
+  <meta property="og:title" content="Osiedle Piastowskie | Cieszyn. Nasze miejsce.">
+  <meta property="og:description" content="Między codziennymi drogami, zielenią i światłami okien kryje się coś więcej niż adres. To nasza mała część Cieszyna.">
+  <meta property="og:url" content="https://marcin-301.github.io/osiedlepiastowskie/">
+  <meta property="og:image" content="https://marcin-301.github.io/osiedlepiastowskie/assets/images/panorama-poranek-piastowskie.webp">
+  <meta property="og:image:secure_url" content="https://marcin-301.github.io/osiedlepiastowskie/assets/images/panorama-poranek-piastowskie.webp">
+  <meta property="og:image:width" content="2048">
+  <meta property="og:image:height" content="1150">
+  <meta property="og:image:alt" content="Poranna panorama Cieszyna i Osiedla Piastowskiego">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Osiedle Piastowskie | Cieszyn. Nasze miejsce.">
+  <meta name="twitter:description" content="Historia, fotografie i codzienność miejsca, które nazywamy domem.">
+  <meta name="twitter:image" content="https://marcin-301.github.io/osiedlepiastowskie/assets/images/panorama-poranek-piastowskie.webp">
+
+  <style>
+    :root {
+      --navy:#14212a;
+      --navy-deep:#0c171e;
+      --navy-soft:#1d303b;
+      --paper:#f4f1e9;
+      --paper-warm:#ebe6da;
+      --ink:#233640;
+      --muted:#718087;
+      --gold:#c99a5b;
+      --gold-bright:#edc17e;
+      --line:rgba(35,54,64,.18);
+      --serif:Georgia,'Times New Roman',serif;
+      --sans:Arial,Helvetica,sans-serif;
+      --header-h:78px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+    body.modal-open{overflow:hidden}
+    a{color:inherit}
+    img{max-width:100%;display:block}
+    button{font:inherit}
+    .skip-link{position:absolute;left:14px;top:-60px;z-index:300;padding:10px 14px;background:white;color:#111}
+    .skip-link:focus{top:12px}
+    .wrap{width:min(1320px,calc(100% - 88px));margin-inline:auto}
+    .section{padding:112px 0}
+    .section-kicker{margin:0 0 25px;color:#a7763f;font-size:10px;font-weight:700;letter-spacing:.34em;line-height:1.6;text-transform:uppercase}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.035em}
+    h2{margin-bottom:24px;font-size:clamp(38px,5vw,68px);line-height:1.08}
+    h2 em{color:var(--gold);font-weight:500}
+    .lead{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.42;color:var(--ink)}
+    .muted{color:var(--muted)}
+
+    /* Nawigacja */
+    .site-header{position:sticky;top:0;z-index:100;min-height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:28px;padding:12px max(3vw,calc((100vw - 1320px)/2));background:rgba(20,33,42,.97);color:#fff;border-bottom:1px solid rgba(237,193,126,.23);backdrop-filter:blur(12px)}
+    .brand{display:flex;align-items:center;gap:15px;text-decoration:none;flex-shrink:0}
+    .brand-mark{width:53px;height:53px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold-bright);font:500 32px var(--serif)}
+    .brand-copy strong{display:block;font-size:14px;letter-spacing:.17em;font-weight:700}
+    .brand-copy small{display:block;margin-top:3px;color:#cfb58f;font-size:9px;letter-spacing:.3em}
+    .site-nav{display:flex;align-items:center;gap:clamp(14px,2.7vw,38px)}
+    .site-nav a{color:rgba(255,255,255,.82);font-size:12px;text-decoration:none;transition:color .2s}
+    .site-nav a:hover,.site-nav a:focus-visible{color:var(--gold-bright)}
+    .menu-toggle{display:none;width:44px;height:42px;border:1px solid rgba(237,193,126,.45);background:transparent;color:#fff;cursor:pointer}
+
+    /* Hero */
+    .hero{position:relative;min-height:min(790px,calc(100svh - var(--header-h)));min-height:max(590px,min(790px,calc(100vh - var(--header-h))));display:flex;align-items:center;overflow:hidden;isolation:isolate;color:#fff;background:var(--navy-deep)}
+    .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;animation:hero-appear 1.2s ease both}
+    .hero-shade{position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(7,16,22,.72) 0%,rgba(7,16,22,.40) 47%,rgba(7,16,22,.06) 100%),linear-gradient(0deg,rgba(7,16,22,.35),transparent 54%)}
+    .hero-content{position:relative;z-index:2;padding-block:100px 115px}
+    .eyebrow{margin:0 0 27px;color:var(--gold-bright);font-size:10px;font-weight:700;letter-spacing:.34em;line-height:1.6}
+    .eyebrow span{padding-inline:5px}
+    .hero h1{max-width:950px;margin:0 0 28px;font-size:clamp(58px,8vw,108px);line-height:1.02}
+    .hero h1 em{color:var(--gold-bright);font-weight:500}
+    .hero-lead{max-width:590px;margin-bottom:36px;color:rgba(255,255,255,.9);font-size:17px;line-height:1.9}
+    .button{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:0 24px;border:1px solid transparent;font-size:11px;font-weight:700;letter-spacing:.08em;text-decoration:none;text-transform:uppercase;transition:color .25s,background .25s,border-color .25s,box-shadow .25s,transform .25s}
+    .button:hover{transform:translateY(-2px)}
+    .button-light{color:#fff;border-color:rgba(255,255,255,.57);background:rgba(12,23,29,.14);backdrop-filter:blur(4px)}
+    .button-light:hover{color:var(--navy);border-color:var(--gold-bright);background:var(--gold-bright)}
+    .button-gold{color:var(--navy);border-color:var(--gold);background:var(--gold)}
+    .button-gold:hover{background:var(--gold-bright);box-shadow:0 0 24px rgba(237,193,126,.22)}
+    .hero-note{position:absolute;z-index:2;right:4.5%;bottom:28px;color:#f1d2a4;font:italic 19px var(--serif);text-shadow:0 2px 12px rgba(0,0,0,.4)}
+    .hero-scroll{position:absolute;z-index:2;bottom:22px;left:50%;width:30px;height:44px;display:grid;place-items:start center;padding-top:9px;border:1px solid rgba(255,255,255,.45);border-radius:20px;transform:translateX(-50%)}
+    .hero-scroll span{width:3px;height:8px;border-radius:4px;background:var(--gold-bright);animation:scroll-dot 1.6s ease-in-out infinite}
+
+    /* Wprowadzenie */
+    .intro{padding-top:120px;padding-bottom:100px}
+    .intro-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:start}
+    .intro-grid h2{margin:0}
+    .intro-copy{padding-top:10px;color:#65747a;line-height:1.95}
+    .intro-copy .lead{margin-bottom:24px;color:var(--ink)}
+    .intro-copy p:last-child{margin-bottom:0}
+    .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:67px;padding-top:25px;border-top:1px solid var(--line)}
+    .stats-row strong{display:block;color:#a7763f;font:500 24px var(--serif)}
+    .stats-row span{display:block;margin-top:3px;color:#7a8589;font-size:11px}
+
+    /* Pas fotograficzny */
+    .photo-band{position:relative;height:min(570px,56vw);min-height:320px;overflow:hidden;color:white}
+    .photo-band>img{width:100%;height:100%;object-fit:cover;object-position:center 53%;filter:saturate(.82)}
+    .photo-band::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(9,22,29,.65),transparent)}
+    .photo-band>div{position:absolute;z-index:2;right:7%;bottom:40px;text-align:right;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+    .photo-band span,.photo-band strong{display:block;font-family:var(--serif);font-size:clamp(24px,3vw,42px);font-weight:500}
+    .photo-band strong{color:var(--gold-bright);font-style:italic}
+
+    /* Historia */
+    .history{background:var(--paper)}
+    .history-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%}
+    .history-grid .lead{max-width:430px}
+    .history-photo{margin:46px 0 0}
+    .history-photo img{width:100%;height:315px;object-fit:cover}
+    .history-photo figcaption,.green-photo figcaption{margin-top:12px;color:#79858a;font-size:11px;letter-spacing:.04em}
+    .history-text{padding-top:12px;color:#65747a;line-height:1.95}
+    .history-text strong{color:#263d49;font-weight:700}
+    .timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:84px;padding-top:34px;border-top:1px solid rgba(201,154,91,.42)}
+    .timeline-item{position:relative;padding-top:18px}
+    .timeline-item::before{content:"";position:absolute;top:-41px;left:0;width:13px;height:13px;border:2px solid var(--gold);border-radius:50%;background:var(--paper);box-shadow:0 0 0 6px var(--paper)}
+    .timeline-item span{display:block;margin-bottom:12px;color:#a7763f;font-size:10px;font-weight:700;letter-spacing:.12em}
+    .timeline-item b{display:block;margin-bottom:9px;color:#243640;font:500 20px var(--serif)}
+    .timeline-item p{margin:0;color:#778187;font-size:12px;line-height:1.8}
+    .timeline-highlight b{color:#a7763f}
+    .source-note{margin-top:35px;color:#8a9295;font-size:11px;font-style:italic}
+
+    /* Zmiany */
+    .modern{max-width:none;background:#14212a;color:white}
+    .modern>.wrap{width:min(1320px,calc(100% - 88px))}
+    .modern .section-kicker{color:var(--gold-bright)}
+    .modern-heading{display:grid;grid-template-columns:1fr .8fr;gap:8%;align-items:end;margin-bottom:54px}
+    .modern-heading h2{margin:0}
+    .modern-heading .lead{margin:0 0 7px;color:rgba(255,255,255,.78);font-size:21px}
+    .modern-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:17px;align-items:stretch}
+    .modern-card{position:relative;min-height:380px;overflow:hidden;background:#1d303b;border:1px solid rgba(237,193,126,.22)}
+    .modern-card img{width:100%;height:100%;min-height:380px;position:absolute;inset:0;object-fit:cover;transition:transform .65s}
+    .modern-card:hover img{transform:scale(1.045)}
+    .modern-card::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(7,17,23,.94),rgba(7,17,23,.04))}
+    .modern-card-copy{position:absolute;z-index:1;left:24px;right:24px;bottom:22px}
+    .modern-card-copy span{display:block;margin-bottom:14px;color:var(--gold-bright);font-size:10px;letter-spacing:.16em}
+    .modern-card-copy h3{margin:0 0 9px;color:#fff;font-size:25px}
+    .modern-card-copy p{margin:0;color:rgba(255,255,255,.76);font-size:12px;line-height:1.8}
+    .security-note{display:flex;align-items:center;gap:18px;margin-top:32px;padding:23px 26px;border:1px solid rgba(237,193,126,.25);background:rgba(255,255,255,.035)}
+    .security-icon{color:var(--gold-bright);font-size:25px}
+    .security-note p{margin:0;color:rgba(255,255,255,.75);font-size:13px}
+    .security-note strong{color:white}
+
+    /* Okolica */
+    .green-section{padding:115px 0;background:#e9e5db}
+    .green-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+    .green-grid>div>p:not(.lead){color:#6e7c80;line-height:1.95}
+    .green-photo img{width:100%;height:470px;object-fit:cover}
+    .street-list{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+    .street-list>span{display:block;margin-bottom:13px;color:#9a7548;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+    .street-list>div{display:flex;flex-wrap:wrap;gap:8px}
+    .street-list b{padding:8px 11px;background:rgba(255,255,255,.52);color:#52646c;font-size:11px;font-weight:500}
+
+    /* Mapa */
+    .map-section{padding-bottom:125px}
+    .map-heading{display:grid;grid-template-columns:1fr .8fr;gap:8%;align-items:end;margin-bottom:42px}
+    .map-heading h2{margin:0}
+    .map-heading p{margin:0 0 7px;color:#6b787d;line-height:1.9}
+    .map-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:stretch}
+    .map-frame{min-height:390px;border:1px solid var(--line);background:#e4e1d8;overflow:hidden}
+    .map-frame iframe{display:block;width:100%;height:100%;min-height:390px;border:0;filter:saturate(.75)}
+    .map-side{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:38px;background:var(--navy);color:white}
+    .map-side-icon{width:48px;height:48px;display:grid;place-items:center;margin-bottom:24px;border:1px solid var(--gold);border-radius:50%;color:var(--gold-bright);font-size:23px}
+    .map-side h3{margin-bottom:14px;font:500 30px var(--serif)}
+    .map-side p{margin-bottom:25px;color:rgba(255,255,255,.7);font-size:14px;line-height:1.8}
+    .map-side small{margin-top:18px;color:rgba(255,255,255,.55);font-size:10px;line-height:1.7}
+
+    /* Galeria */
+    .gallery-section{max-width:none;background:#f4f1e9}
+    .gallery-section>.wrap{width:min(1320px,calc(100% - 88px))}
+    .gallery-heading{display:grid;grid-template-columns:1fr .8fr;gap:8%;align-items:end}
+    .gallery-heading h2{margin:0}
+    .gallery-heading>p{max-width:560px;margin:0 0 7px;color:#69777e;line-height:1.9}
+    .gallery-tools{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:45px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+    .gallery-filters{display:flex;flex-wrap:wrap;gap:8px}
+    .filter-button{padding:9px 14px;border:1px solid rgba(25,39,47,.18);background:transparent;color:#4f6069;font-size:11px;cursor:pointer;transition:.2s}
+    .filter-button:hover,.filter-button.is-active{border-color:var(--navy);background:var(--navy);color:white}
+    .filter-button span{margin-left:5px;color:var(--gold)}
+    .gallery-count{flex:0 0 auto;margin:0;color:#7a8589;font-size:11px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:300px;gap:17px;margin-top:25px}
+    .gallery-card{position:relative;display:block;overflow:hidden;padding:0;border:1px solid rgba(25,39,47,.12);background:#d9d5cb;text-align:left;cursor:zoom-in}
+    .gallery-card img{width:100%;height:100%;object-fit:cover;transition:transform .65s}
+    .gallery-card::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,rgba(9,22,29,.78),transparent)}
+    .gallery-card:hover img{transform:scale(1.055)}
+    .gallery-card>span,.gallery-card>i{position:absolute;z-index:1;left:18px;right:18px;color:white}
+    .gallery-card>span{bottom:38px;font:500 20px/1.3 var(--serif)}
+    .gallery-card>i{bottom:15px;color:var(--gold-bright);font-size:9px;font-style:normal;letter-spacing:.12em;text-transform:uppercase}
+    .gallery-card[hidden]{display:none}
+    .gallery-note{margin-top:25px;color:#7a8589;font-size:11px;line-height:1.8}
+
+    /* Lightbox */
+    .lightbox{position:fixed;z-index:300;inset:0;display:none;align-items:center;justify-content:center;padding:30px;background:rgba(5,10,14,.94)}
+    .lightbox.is-open{display:flex}
+    .lightbox-inner{position:relative;width:min(1150px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+    .lightbox img{max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;box-shadow:0 18px 70px rgba(0,0,0,.5)}
+    .lightbox-caption{color:#eee;font:italic 18px var(--serif);text-align:center}
+    .lightbox-close,.lightbox-prev,.lightbox-next{position:absolute;border:1px solid rgba(255,255,255,.36);background:rgba(10,18,24,.75);color:white;cursor:pointer}
+    .lightbox-close{top:-15px;right:0;width:43px;height:43px;font-size:25px}
+    .lightbox-prev,.lightbox-next{top:50%;width:45px;height:54px;transform:translateY(-50%);font-size:25px}
+    .lightbox-prev{left:10px}.lightbox-next{right:10px}
+
+    /* O stronie i zamknięcie */
+    .project-section{background:var(--paper)}
+    .project-card{max-width:850px;padding:38px;border:1px solid var(--line);background:rgba(255,255,255,.36)}
+    .project-card p{color:#68777d;line-height:1.9}
+    .project-card p:last-child{margin-bottom:0}
+    .project-card strong{color:var(--ink)}
+    .project-link{display:inline-block;margin-top:10px;color:#936c3f;font-size:12px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold)}
+    .closing{position:relative;min-height:430px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:white;text-align:center;background:var(--navy-deep)}
+    .closing>img{object-fit:cover;object-position:center 45%;filter:brightness(.38) saturate(.72)}
+    .closing-content{position:relative;z-index:1;width:min(850px,calc(100% - 40px));padding:90px 0}
+    .closing-content .section-kicker{color:var(--gold-bright)}
+    .closing h2{margin-bottom:20px}
+    .closing p{color:rgba(255,255,255,.78);font:italic 22px var(--serif)}
+    .back-top{display:inline-block;margin-top:22px;color:var(--gold-bright);font-size:11px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+    footer{padding:27px 20px;background:#0c171e;color:rgba(255,255,255,.58);font-size:10px;letter-spacing:.08em;text-align:center}
+
+    /* Animacje */
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.is-visible{opacity:1;transform:translateY(0)}
+    @keyframes hero-appear{from{opacity:.55;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+    @keyframes scroll-dot{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(11px);opacity:.25}}
+
+    /* Responsywność */
+    @media(max-width:900px){
+      .wrap,.modern>.wrap,.gallery-section>.wrap{width:min(100% - 48px,720px)}
+      .site-header{padding-inline:24px}
+      .site-nav{gap:15px}
+      .site-nav a{font-size:11px}
+      .intro-grid,.history-grid,.green-grid,.map-heading,.gallery-heading,.modern-heading{grid-template-columns:1fr;gap:28px}
+      .timeline{grid-template-columns:repeat(2,1fr);row-gap:45px}
+      .modern-grid{grid-template-columns:1fr 1fr}
+      .modern-card:first-child{grid-column:span 2}
+      .map-layout{grid-template-columns:1fr}
+      .map-frame,.map-frame iframe{min-height:350px}
+    }
+    @media(max-width:640px){
+      :root{--header-h:68px}
+      .site-header{min-height:68px;padding:8px 18px}
+      .brand-mark{width:44px;height:44px;font-size:27px}
+      .brand-copy strong{font-size:11px}
+      .brand-copy small{font-size:8px}
+      .menu-toggle{display:block}
+      .site-nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;align-items:stretch;gap:0;padding:10px 20px 18px;background:var(--navy);border-bottom:1px solid rgba(237,193,126,.25)}
+      .site-nav.is-open{display:flex}
+      .site-nav a{padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+      .wrap,.modern>.wrap,.gallery-section>.wrap{width:calc(100% - 38px)}
+      .section{padding:78px 0}
+      .hero{min-height:590px}
+      .hero-content{padding-block:75px 100px}
+      .hero h1{font-size:clamp(48px,13vw,74px)}
+      .hero-lead{font-size:15px}
+      .hero-note{right:20px;bottom:18px;font-size:16px}
+      .hero-scroll{display:none}
+      .intro{padding-top:80px}
+      .stats-row{grid-template-columns:1fr;gap:16px;margin-top:40px}
+      .photo-band{height:390px}
+      .photo-band>div{right:20px;bottom:22px}
+      .photo-band span,.photo-band strong{font-size:25px}
+      .history-photo img,.green-photo img{height:280px}
+      .timeline{grid-template-columns:1fr;margin-top:55px;gap:28px;padding-top:0;padding-left:28px;border-top:0;border-left:1px solid rgba(201,154,91,.42)}
+      .timeline-item{padding:0 0 5px 15px}
+      .timeline-item::before{top:4px;left:-35px;width:11px;height:11px;box-shadow:0 0 0 5px var(--paper)}
+      .modern-grid{grid-template-columns:1fr}
+      .modern-card:first-child{grid-column:auto}
+      .modern-card,.modern-card img{min-height:330px}
+      .security-note{align-items:flex-start;padding:18px}
+      .map-frame,.map-frame iframe{min-height:300px}
+      .map-side{padding:27px}
+      .gallery-tools{align-items:flex-start;flex-direction:column;margin-top:30px}
+      .gallery-grid{grid-template-columns:1fr;grid-auto-rows:275px;gap:13px}
+      .gallery-filters{gap:6px}
+      .filter-button{padding:8px 10px;font-size:10px}
+      .lightbox{padding:14px}
+      .lightbox-prev{left:3px}.lightbox-next{right:3px}
+      .project-card{padding:25px}
+      .closing{min-height:370px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero-image{animation:none}.hero-scroll span{animation:none}*{transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do treści</a>
+
+  <header class="site-header">
+    <a class="brand" href="#start" aria-label="Osiedle Piastowskie — strona główna">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span class="brand-copy"><strong>OSIEDLE PIASTOWSKIE</strong><small>CIESZYN · NASZE MIEJSCE</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="site-nav">☰</button>
+    <nav class="site-nav" id="site-nav" aria-label="Nawigacja główna">
+      <a href="#o-osiedlu">O osiedlu</a>
+      <a href="#historia">Historia</a>
+      <a href="#zmiany">Zmiany</a>
+      <a href="#okolica">Nasza okolica</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#galeria">Galeria</a>
+    </nav>
+  </header>
+
+  <main id="tresc">
+    <section class="hero" id="start" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/images/panorama-poranek-piastowskie.webp" alt="Szeroka panorama Cieszyna i Osiedla Piastowskiego o wschodzie słońca" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-content wrap">
+        <p class="eyebrow">CIESZYN <span>·</span> OSIEDLE PIASTOWSKIE</p>
+        <h1 id="hero-title">Miejsce, które<br><em>nazywamy domem.</em></h1>
+        <p class="hero-lead">Między codziennymi drogami, zielenią i światłami okien kryje się coś więcej niż adres. To nasza mała część Cieszyna.</p>
+        <a class="button button-light" href="#o-osiedlu">Poznaj nasze osiedle <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-note">Z miłości do miejsca.</div>
+      <a class="hero-scroll" aria-label="Przewiń do sekcji O osiedlu" href="#o-osiedlu"><span></span></a>
+    </section>
+
+    <section class="intro section wrap reveal" id="o-osiedlu">
+      <div class="section-kicker">01 / POZNAJMY SIĘ</div>
+      <div class="intro-grid">
+        <div><h2>Osiedle to nie tylko<br><em>budynki i ulice.</em></h2></div>
+        <div class="intro-copy">
+          <p class="lead">To przestrzeń codziennych spotkań, znajomych widoków i małych chwil, które z czasem stają się wspomnieniami.</p>
+          <p>Osiedle Piastowskie jest częścią Cieszyna. Tworzą je budynki mieszkalne, drogi, miejsca odpoczynku i otaczająca je zieleń. Każda pora roku pokazuje je z innej strony, a znajome zakątki mają swój niepowtarzalny rytm.</p>
+          <p>Ta strona powstała po to, by zatrzymać te widoki na dłużej i opowiedzieć o miejscu, które dla wielu osób jest czymś znacznie ważniejszym niż punktem na mapie.</p>
+        </div>
+      </div>
+      <div class="stats-row" aria-label="Najważniejsze informacje">
+        <div><strong>Lata 70. – 90.</strong><span>Dekady rozwoju zasobów mieszkaniowych</span></div>
+        <div><strong>25.10.1993</strong><span>Zebranie założycielskie Spółdzielni</span></div>
+        <div><strong>Cieszyn</strong><span>Nasze miejsce na mapie miasta</span></div>
+      </div>
+    </section>
+
+    <section class="photo-band reveal" aria-label="Poranna panorama osiedla i Cieszyna">
+      <img src="assets/images/jesienne-piastowskie.webp" alt="Jesienne drzewa i zabudowa Cieszyna o poranku" loading="lazy">
+      <div><span>Znajome miejsca.</span><strong>O każdej porze roku.</strong></div>
+    </section>
+
+    <section class="history section wrap reveal" id="historia">
+      <div class="section-kicker">02 / KAWAŁEK NASZEJ HISTORII</div>
+      <div class="history-grid">
+        <div>
+          <h2>Historia zapisana<br><em>w murach.</em></h2>
+          <p class="lead">Osiedle rosło razem z miastem i ludźmi, którzy związali z nim swoje życie.</p>
+          <figure class="history-photo">
+            <img src="assets/images/poranek-miedzy-blokami.webp" alt="Jeden z budynków mieszkalnych osiedla w porannym świetle" loading="lazy">
+            <figcaption>Architektura, którą znamy z codziennych spacerów.</figcaption>
+          </figure>
+        </div>
+        <div class="history-text">
+          <p>Początki Spółdzielni Mieszkaniowej „Osiedle Piastowskie” w Cieszynie sięgają <strong>25 października 1993 roku</strong>. Tego dnia, w lokalu Górniczej Administracji Mieszkań przy ulicy Węgielnej 2, odbyło się zebranie założycielskie. Podczas spotkania uchwalono pierwszy statut Spółdzielni oraz powołano pierwszą Radę Nadzorczą i Zarząd.</p>
+          <p>Nowo powstała Spółdzielnia skupiła się na zarządzaniu przejętymi zasobami mieszkaniowymi. Budynki te powstawały w latach 70., 80. i 90. XX wieku z myślą o pracownikach Kopalni Węgla Kamiennego „Morcinek”.</p>
+          <p>Wśród nieruchomości wymienionych w historii Spółdzielni znajdują się budynki przy ulicach <strong>Polnej 1 i 2, Węgielnej 1–2, Kamiennej 2, Skrajnej</strong> oraz przy ulicy <strong>Sarkandra 14</strong>.</p>
+          <p>Od tamtego czasu osiedle zmieniało się i dojrzewało. Kolejne modernizacje poprawiały wygląd budynków, komfort codziennego życia i sposób zagospodarowania wspólnej przestrzeni.</p>
+        </div>
+      </div>
+      <div class="timeline" aria-label="Oś czasu historii osiedla">
+        <article class="timeline-item"><span>LATA 70.</span><b>Początki zabudowy</b><p>Rozwój zasobów mieszkaniowych związanych z pracownikami KWK „Morcinek”.</p></article>
+        <article class="timeline-item"><span>LATA 80. I 90.</span><b>Osiedle nabiera kształtu</b><p>Powstają kolejne budynki, które stają się częścią codziennego krajobrazu Cieszyna.</p></article>
+        <article class="timeline-item timeline-highlight"><span>25 PAŹDZIERNIKA 1993</span><b>Powstaje Spółdzielnia</b><p>Zebranie założycielskie, uchwalenie pierwszego statutu i powołanie władz Spółdzielni.</p></article>
+        <article class="timeline-item"><span>KOLEJNE LATA</span><b>Modernizacja i troska</b><p>Docieplenia, nowe balustrady, parkingi, zieleń i miejsca rekreacji.</p></article>
+      </div>
+      <p class="source-note">Opis historii opracowano na podstawie informacji opublikowanych przez Spółdzielnię Mieszkaniową „Osiedle Piastowskie”.</p>
+    </section>
+
+    <section class="modern section reveal" id="zmiany">
+      <div class="wrap">
+        <div class="section-kicker">03 / OSIEDLE, KTÓRE SIĘ ZMIENIA</div>
+        <div class="modern-heading">
+          <h2>Wspólna przestrzeń.<br><em>Wspólna codzienność.</em></h2>
+          <p class="lead">Dbanie o osiedle to nie tylko wygląd budynków. To także komfort, bezpieczeństwo i miejsca, w których dobrze się przebywa.</p>
+        </div>
+        <div class="modern-grid">
+          <article class="modern-card"><img src="assets/images/poranek-miedzy-blokami.webp" alt="Budynki mieszkalne Osiedla Piastowskiego o poranku" loading="lazy"><div class="modern-card-copy"><span>01</span><h3>Budynki i komfort</h3><p>Docieplenia budynków oraz wymiana balustrad balkonowych w wieżowcach to część działań, które zmieniały wygląd i standard osiedlowej zabudowy.</p></div></article>
+          <article class="modern-card"><img src="assets/images/jesienne-piastowskie.webp" alt="Jesienne drzewa i zieleń w okolicy osiedla" loading="lazy"><div class="modern-card-copy"><span>02</span><h3>Przestrzeń i zieleń</h3><p>Tereny zielone, drzewa i otoczenie budynków tworzą przestrzeń odpoczynku i kontaktu z przyrodą.</p></div></article>
+          <article class="modern-card"><img src="assets/images/panorama-poranek-piastowskie.webp" alt="Poranna panorama zabudowy Cieszyna" loading="lazy"><div class="modern-card-copy"><span>03</span><h3>Osiedle o poranku</h3><p>Poranne światło odsłania dobrze znane budynki, parkingi i osiedlowe drogi. To codzienna przestrzeń pokazana z innej perspektywy.</p></div></article>
+        </div>
+        <div class="security-note"><span aria-hidden="true" class="security-icon">✳</span><p><strong>Bezpieczeństwo i troska o wspólną przestrzeń.</strong> Wśród działań opisywanych przez Spółdzielnię jest także sukcesywna rozbudowa sieci monitoringu wizyjnego.</p></div>
+      </div>
+    </section>
+
+    <section class="green-section reveal" id="okolica">
+      <div class="wrap green-grid">
+        <div>
+          <div class="section-kicker">04 / CODZIENNOŚĆ I OKOLICA</div>
+          <h2>Trochę zieleni.<br><em>Trochę oddechu.</em></h2>
+          <p class="lead">Ważną częścią osiedla są przestrzenie, w których można na chwilę zwolnić.</p>
+          <p>Zieleń i otoczenie budynków wpływają na charakter miejsca równie mocno jak sama architektura. To widok z okna, droga na spacer, znajoma alejka i zakątki, które zmieniają się wraz z porami roku.</p>
+          <p>W opisie Spółdzielni szczególne miejsce zajmują tereny zielone oraz przestrzenie rekreacyjne: siłownia na świeżym powietrzu i nowoczesny plac zabaw dla dzieci.</p>
+          <div class="street-list"><span>Ulice związane z historią zasobów</span><div><b>Polna</b><b>Węgielna</b><b>Kamienna</b><b>Skrajna</b><b>Sarkandra</b></div></div>
+        </div>
+        <figure class="green-photo"><img src="assets/images/jesienne-piastowskie.webp" alt="Jesienne drzewa i panorama okolicy Cieszyna" loading="lazy"><figcaption>Jesienne barwy i dobrze znany krajobraz okolicy.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="map-section section wrap reveal" id="mapa">
+      <div class="section-kicker">05 / ZOBACZMY, GDZIE JESTEŚMY</div>
+      <div class="map-heading">
+        <h2>Nasze Piastowskie<br><em>na mapie Cieszyna.</em></h2>
+        <p>Znajome ulice, budynki i miejsca, które mijamy każdego dnia. Sprawdź lokalizację osiedla i wyznacz własną trasę.</p>
+      </div>
+      <div class="map-layout">
+        <div class="map-frame"><iframe title="Mapa Osiedla Piastowskiego w Cieszynie" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Osiedle%20Piastowskie%2C%20Cieszyn&output=embed"></iframe></div>
+        <div class="map-side">
+          <div aria-hidden="true" class="map-side-icon">⌖</div>
+          <h3>Znajdź Piastowskie</h3>
+          <p>Otwórz mapę Google, aby zobaczyć lokalizację Osiedla Piastowskiego w Cieszynie i wyznaczyć własną trasę.</p>
+          <a class="button button-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Osiedle+Piastowskie%2C+Cieszyn" rel="noopener noreferrer" target="_blank">Otwórz Google Maps <span aria-hidden="true">↗</span></a>
+          <small>Mapa służy do sprawdzania rzeczywistej lokalizacji i nawigacji.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section section reveal" id="galeria">
+      <div class="wrap">
+        <div class="section-kicker">06 / ZATRZYMANE CHWILE</div>
+        <div class="gallery-heading"><h2>Piastowskie<br><em>w obiektywie.</em></h2><p>Trzy nowe kadry pokazują osiedle i okolice Cieszyna o poranku. Każde zdjęcie możesz otworzyć w większym rozmiarze.</p></div>
+        <div class="gallery-tools">
+          <div class="gallery-filters" role="group" aria-label="Filtruj zdjęcia w galerii">
+            <button class="filter-button is-active" data-filter="all" type="button" aria-pressed="true">Wszystkie <span>3</span></button>
+            <button class="filter-button" data-filter="panorama" type="button" aria-pressed="false">Panoramy <span>1</span></button>
+            <button class="filter-button" data-filter="poranek" type="button" aria-pressed="false">Poranki <span>3</span></button>
+            <button class="filter-button" data-filter="zielen" type="button" aria-pressed="false">Zieleń <span>1</span></button>
+            <button class="filter-button" data-filter="architektura" type="button" aria-pressed="false">Architektura <span>1</span></button>
+          </div>
+          <p class="gallery-count" id="gallery-count" aria-live="polite">3 fotografie</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid">
+          <button class="gallery-card" type="button" data-category="panorama poranek" data-full="assets/images/panorama-poranek-piastowskie.webp" data-caption="Poranna panorama Cieszyna i Osiedla Piastowskiego">
+            <img src="assets/thumbs/panorama-poranek-piastowskie.webp" alt="Szeroka panorama Cieszyna i Osiedla Piastowskiego o wschodzie słońca" loading="lazy">
+            <span>Poranna panorama osiedla</span><i>Otwórz zdjęcie ↗</i>
+          </button>
+          <button class="gallery-card" type="button" data-category="poranek zielen" data-full="assets/images/jesienne-piastowskie.webp" data-caption="Jesienne drzewa i zabudowa Cieszyna o poranku">
+            <img src="assets/thumbs/jesienne-piastowskie.webp" alt="Jesienne drzewa i zabudowa Cieszyna w porannym świetle" loading="lazy">
+            <span>Jesienne Piastowskie</span><i>Otwórz zdjęcie ↗</i>
+          </button>
+          <button class="gallery-card" type="button" data-category="poranek architektura" data-full="assets/images/poranek-miedzy-blokami.webp" data-caption="Poranny widok pomiędzy budynkami Osiedla Piastowskiego">
+            <img src="assets/thumbs/poranek-miedzy-blokami.webp" alt="Budynek i parking na Osiedlu Piastowskim o poranku" loading="lazy">
+            <span>Poranek między budynkami</span><i>Otwórz zdjęcie ↗</i>
+          </button>
+        </div>
+        <p class="gallery-note">Galeria zawiera fotografie udostępnione do tej wersji strony. Zdjęcie z widoczną przypadkową osobą nie jest publikowane.</p>
+      </div>
+    </section>
+
+    <section class="project-section section wrap reveal" id="projekt">
+      <div class="section-kicker">07 / KILKA SŁÓW O TEJ STRONIE</div>
+      <h2>Nieoficjalnie.<br><em>Z sympatii.</em></h2>
+      <div class="project-card">
+        <p>Ta strona jest prywatną, niezależną opowieścią o Osiedlu Piastowskim w Cieszynie. Powstała z sympatii do tego miejsca, jego historii, architektury, zieleni i codziennych widoków.</p>
+        <p>Nie jest serwisem administracyjnym ani oficjalną stroną Spółdzielni Mieszkaniowej „Osiedle Piastowskie”. Jej celem jest zachowanie w jednym miejscu fotografii i podstawowych informacji o osiedlu.</p>
+        <a class="project-link" href="https://www.osiedlepiastowskie.pl/" target="_blank" rel="noopener noreferrer">Oficjalna strona Spółdzielni ↗</a>
+      </div>
+    </section>
+
+    <section class="closing reveal" aria-label="Zakończenie">
+      <img src="assets/images/panorama-poranek-piastowskie.webp" alt="Poranny widok na Cieszyn" loading="lazy">
+      <div class="closing-content">
+        <div class="section-kicker">OSIEDLE PIASTOWSKIE · CIESZYN</div>
+        <h2>Bo dom to coś więcej<br><em>niż miejsce.</em></h2>
+        <p>Z sympatii do osiedla, jego historii i wszystkich znajomych widoków.</p>
+        <a class="back-top" href="#start">Wróć na początek ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>OSIEDLE PIASTOWSKIE · CIESZYN &nbsp; | &nbsp; PRYWATNA, NIEZALEŻNA STRONA O MIEJSCU, KTÓRE NAZYWAMY DOMEM</footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Zamknij zdjęcie">×</button>
+      <button class="lightbox-prev" id="lightbox-prev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
+      <img id="lightbox-image" src="" alt="">
+      <button class="lightbox-next" id="lightbox-next" type="button" aria-label="Następne zdjęcie">›</button>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const menuButton = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('.site-nav');
+
+      if (menuButton && nav) {
+        menuButton.addEventListener('click', () => {
+          const opened = nav.classList.toggle('is-open');
+          menuButton.setAttribute('aria-expanded', String(opened));
+          menuButton.setAttribute('aria-label', opened ? 'Zamknij menu' : 'Otwórz menu');
+          menuButton.textContent = opened ? '×' : '☰';
+        });
+        nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+          nav.classList.remove('is-open');
+          menuButton.setAttribute('aria-expanded', 'false');
+          menuButton.setAttribute('aria-label', 'Otwórz menu');
+          menuButton.textContent = '☰';
+        }));
+      }
+
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        const revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealItems.forEach(item => revealObserver.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add('is-visible'));
+      }
+
+      const filterButtons = [...document.querySelectorAll('.filter-button')];
+      const galleryCards = [...document.querySelectorAll('.gallery-card')];
+      const countLabel = document.getElementById('gallery-count');
+
+      function applyFilter(filter) {
+        let visible = 0;
+        galleryCards.forEach(card => {
+          const categories = (card.dataset.category || '').split(/\s+/);
+          const show = filter === 'all' || categories.includes(filter);
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        countLabel.textContent = visible === 1 ? '1 fotografia' : `${visible} fotografie`;
+        filterButtons.forEach(button => {
+          const active = button.dataset.filter === filter;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+      }
+      filterButtons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = document.getElementById('lightbox-image');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const closeButton = document.getElementById('lightbox-close');
+      const prevButton = document.getElementById('lightbox-prev');
+      const nextButton = document.getElementById('lightbox-next');
+      let activeIndex = 0;
+      let visibleCards = [];
+      let lastFocused = null;
+
+      function getVisibleCards() {
+        return galleryCards.filter(card => !card.hidden);
+      }
+      function showCard(index) {
+        visibleCards = getVisibleCards();
+        if (!visibleCards.length) return;
+        activeIndex = (index + visibleCards.length) % visibleCards.length;
+        const card = visibleCards[activeIndex];
+        const img = card.querySelector('img');
+        lightboxImage.src = card.dataset.full;
+        lightboxImage.alt = img ? img.alt : card.dataset.caption;
+        lightboxCaption.textContent = card.dataset.caption || '';
+      }
+      function openLightbox(card) {
+        lastFocused = document.activeElement;
+        visibleCards = getVisibleCards();
+        showCard(visibleCards.indexOf(card));
+        lightbox.classList.add('is-open');
+        document.body.classList.add('modal-open');
+        closeButton.focus();
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        document.body.classList.remove('modal-open');
+        lightboxImage.removeAttribute('src');
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+      galleryCards.forEach(card => card.addEventListener('click', () => openLightbox(card)));
+      closeButton.addEventListener('click', closeLightbox);
+      prevButton.addEventListener('click', () => showCard(activeIndex - 1));
+      nextButton.addEventListener('click', () => showCard(activeIndex + 1));
+      lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', event => {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') showCard(activeIndex - 1);
+        if (event.key === 'ArrowRight') showCard(activeIndex + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
